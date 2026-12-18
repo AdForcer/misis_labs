@@ -1,0 +1,13 @@
+{
+  "name": "oop-lab-2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && node dist/main.js"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}
