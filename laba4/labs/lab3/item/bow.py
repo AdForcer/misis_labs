@@ -18,5 +18,9 @@ class Bow(Weapon):
         return Hit(self.damage, False)
 
     @property
+    def critical_chance(self) -> float:
+        return self._critical_chance
+
+    @property
     def description(self) -> str:
         return f"урон {self.damage}, шанс крита {round(self._critical_chance * 100)}%"

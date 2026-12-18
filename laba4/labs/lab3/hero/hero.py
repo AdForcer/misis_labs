@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from ..combat.combatant import Combatant
 from ..combat.hit import Hit
+from ..core.game_errors import InsufficientGoldError
 from ..item.armor import Armor
 from ..item.item import Item
 from ..item.weapon import Weapon
@@ -111,7 +112,11 @@ class Hero(Combatant):
 
     def roll_damage(self) -> Hit:
         hit = self._weapon.roll_damage()
-        return Hit(hit.damage + (self._level - 1) * DAMAGE_PER_LEVEL, hit.critical)
+        return Hit(hit.damage + self.level_damage_bonus, hit.critical)
+
+    @property
+    def level_damage_bonus(self) -> int:
+        return (self._level - 1) * DAMAGE_PER_LEVEL
 
     def receive_hit(self, amount: int) -> Damage:
         damage = Damage(amount)
@@ -145,7 +150,7 @@ class Hero(Combatant):
 
     def spend_gold(self, amount: int) -> None:
         if amount > self._gold:
-            raise ValueError(f"Не хватает золота: нужно {amount}, есть {self._gold}")
+            raise InsufficientGoldError(amount, self._gold)
 
         self._gold -= amount
 
